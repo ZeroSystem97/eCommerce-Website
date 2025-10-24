@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center mt-5">
+  <div class="box bg-transparent border-0">
+    <div id="status-icon" class="mx-auto mb-4"></div>
+    <h2 id="status-text" class="text-light mb-3">Checking payment status...</h2>
+
+    <div id="details-table" class="text-light mb-4">
+      <p><strong>Payment ID:</strong> <code>{{ intent_id or "N/A" }}</code></p>
+      <p><strong>Status:</strong> <span class="badge badge-info">{{ status or "Unknown" }}</span></p>
+    </div>
+
+
+    <a
+      id="view-details"
+      href="#"
+      target="_blank"
+      class="btn btn-primary btn-large mb-3"
+      >View in Stripe Dashboard</a
+    >
+
+    <br />
+
+    <a href="{{ url_for('products') }}" class="btn btn-secondary btn-large">
+      🏠 Return to Store
+    </a>
+  </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{{ url_for('static', filename='js/complete.js') }}"></script>
+{% endblock %}

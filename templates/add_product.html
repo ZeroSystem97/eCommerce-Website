@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="box">
+	<h1>Add new product</h1>
+    <form action="{{ url_for('add_new_product') }}" method="post">
+    	<input type="text" name="name" placeholder="Name" required="required" />
+		<input type="text" name="price" placeholder="00.00$" required="required" />
+        <input type="text" name="description" placeholder="Product description" required="required" />
+        <input type="url" name="image_url" placeholder="Place an image URL" required="required" />
+        <button type="submit" class="btn btn-primary btn-block btn-large">Add Product</button>
+    </form>
+</div>
+
+{% endblock %}

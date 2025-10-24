@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 scroll">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <img
+          src="{{ product.image_url }}"
+          class="card-img-top"
+          alt="{{ product.name }}"
+          style="height: 400px; object-fit: cover;"
+        />
+
+        <div class="card-body text-center">
+          <h2 class="card-title mb-3">{{ product.name }}</h2>
+          <p class="card-text text-muted mb-4" style="font-size: 1.2rem;">
+            ${{ "%.2f"|format(product.price) }}
+          </p>
+
+          {% if product.description %}
+          <p class="card-text text-secondary mb-4">
+            {{ product.description }}
+          </p>
+          {% endif %}
+
+          <!-- ✅ Add to Cart form -->
+          <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <div class="form-group mb-3">
+              <label for="quantity" class="text-secondary">Quantity:</label>
+              <input
+                type="number"
+                name="quantity"
+                id="quantity"
+                value="1"
+                min="1"
+                class="form-control text-center"
+                style="max-width: 100px; margin: 0 auto;"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              🛒 Add to Cart
+            </button>
+          </form>
+
+          <div class="button-group mt-4">
+            <a href="{{ url_for('products') }}" class="btn btn-secondary">
+                ← Back to Products
+            </a>
+            {% if current_user.id == 1: %}
+             <a href="{{ url_for('edit', id=product.id) }}" class="button">Edit</a>
+             <a href="{{ url_for('delete', id=product.id) }}" class="button delete-button">Delete</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
