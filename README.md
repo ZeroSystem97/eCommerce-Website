@@ -52,7 +52,7 @@ This project supports **user registration**, **authentication**, **product manag
 ### 1️⃣ Clone the repository
 ```bash
 git clone https://github.com/ZeroSystem97/eCommerce-Website.git
-cd flask-ecommerce-store
+cd eCommerce-Website
 ```
 
 ### 2️⃣ Create and activate a virtual environment
